@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de Preços Natal/RN</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Consulta de Preços Natal/RN</h1>
+      <p>Pesquise preços em hipermercados e supermercados locais de Natal/RN e compare com Mercado Livre, Amazon e outros canais.</p>
+    </header>
+
+    <section class="search-card">
+      <label for="searchInput">Produto</label>
+      <div class="autocomplete-wrapper">
+        <input id="searchInput" type="text" placeholder="Ex: arroz, leite, shampoo, carne" autocomplete="off" />
+        <div id="suggestionsContainer" class="suggestions-container"></div>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label for="sourceSelect">Buscar em</label>
+          <select id="sourceSelect">
+            <option value="all">Todos os canais</option>
+            <option value="local">Hipermercados/Supermercados locais</option>
+            <option value="mercadolivre">Mercado Livre</option>
+            <option value="amazon">Amazon (simulado)</option>
+          </select>
+        </div>
+
+        <button id="searchButton">Buscar</button>
+      </div>
+
+      <p class="hint">As vendas locais usam dados de hipermercados e supermercados de Natal/RN.</p>
+    </section>
+
+    <section class="results-card">
+      <div class="results-header">
+        <h2>Resultados</h2>
+        <span id="status" class="status">Digite um produto e clique em buscar.</span>
+      </div>
+      <div id="searchReason" class="reason"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Fonte / Local</th>
+            <th>Tipo</th>
+            <th>Preço</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <tr><td colspan="5">Faça uma busca para ver os preços.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #27313f;
+  background: #edf3fb;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: min(980px, 95%);
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 18px 70px rgba(40, 55, 80, 0.12);
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin: 0;
+  color: #1a3568;
+}
+
+.hero p {
+  margin: 10px 0 0;
+  color: #505f75;
+  line-height: 1.6;
+}
+
+.search-card,
+.results-card {
+  margin-top: 16px;
+}
+
+.search-card {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 10px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+label {
+  font-weight: 600;
+  color: #23314f;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d6dde6;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #fbfdff;
+}
+
+.autocomplete-wrapper {
+  position: relative;
+}
+
+.suggestions-container {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #d6dde6;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(36, 58, 97, 0.12);
+  z-index: 2;
+  max-height: 240px;
+  overflow-y: auto;
+  display: none;
+}
+
+.suggestion-item {
+  padding: 12px 14px;
+  cursor: pointer;
+  color: #27313f;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  background: #eef3fb;
+}
+
+button {
+  padding: 14px 24px;
+  background: #1a3568;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  background: #152c57;
+  transform: translateY(-1px);
+}
+
+.hint {
+  margin: 0;
+  color: #62718a;
+  font-size: 0.95rem;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.reason {
+  margin-top: 12px;
+  color: #60708a;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.results-header h2 {
+  margin: 0;
+  color: #1a3568;
+}
+
+.status {
+  color: #4f6d95;
+  font-size: 0.95rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+thead th {
+  text-align: left;
+  padding: 14px 12px;
+  background: #eef3fb;
+  color: #344165;
+}
+
+tbody td {
+  padding: 14px 12px;
+  border-top: 1px solid #e5eaf2;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(odd) {
+  background: #fbfdff;
+}
+
+tbody td strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #1c365f;
+}
+
+.location {
+  display: block;
+  color: #667892;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 720px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 18px;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  tr {
+    margin-bottom: 18px;
+  }
+
+  td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+  }
+
+  td::before {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  td:nth-of-type(1)::before { content: "Produto"; }
+  td:nth-of-type(2)::before { content: "Fonte / Local"; }
+  td:nth-of-type(3)::before { content: "Preço"; }
+  td:nth-of-type(4)::before { content: "Link"; }
+}
